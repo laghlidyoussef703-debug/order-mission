@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missions — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">CT</div>
+      <div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item active"><span class="nav-icon">≡</span> Missions <span class="nav-badge">12</span></a>
+      <a href="create-mission.html" class="nav-item create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">AD</div>
+      <div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb"><a href="dashboard.html">Tableau de bord</a> / Missions</div>
+        <div class="topbar-title">Missions</div>
+      </div>
+      <div class="topbar-search">🔍 &nbsp;Rechercher une mission...</div>
+      <div class="topbar-actions">
+        <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <div class="topbar-user-name">Administrateur</div>
+            <div class="topbar-user-role">admin@commune-taza.ma</div>
+          </div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Missions</h1>
+          <p>312 missions au total · Filtrées: 12 ce mois</p>
+        </div>
+        <div class="page-header-right">
+          <a href="create-mission.html" class="btn btn-primary">＋ Créer une mission</a>
+          <button class="btn btn-secondary">📥 Exporter</button>
+        </div>
+      </div>
+
+      <!-- STATUS PILLS -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <span class="badge badge-valid" style="padding:5px 14px;font-size:12px;">Valides : 289</span>
+        <span class="badge badge-draft" style="padding:5px 14px;font-size:12px;">Brouillons : 20</span>
+        <span class="badge badge-cancelled" style="padding:5px 14px;font-size:12px;">Annulées : 3</span>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="filter-search">🔍 &nbsp;<input type="text" placeholder="Rechercher..." style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;color:var(--t1);width:180px;" value=""></div>
+        <select class="form-select" style="width:auto;">
+          <option>📅 Période</option>
+          <option selected>Mai 2025</option>
+          <option>Avril 2025</option>
+          <option>Personnalisé…</option>
+        </select>
+        <select class="form-select" style="width:auto;">
+          <option>Fonctionnaire</option>
+          <option>Ahmed Benali</option>
+          <option>Fatima El Mansouri</option>
+        </select>
+        <select class="form-select" style="width:auto;">
+          <option>Véhicule</option>
+          <option>14523-A-01</option>
+          <option>78230-B-05</option>
+        </select>
+        <select class="form-select" style="width:auto;">
+          <option>Destination</option>
+          <option>Rabat</option>
+          <option>Casablanca</option>
+        </select>
+        <select class="form-select filter-active" style="width:auto;">
+          <option>Statut : Tous</option>
+          <option>Valide</option>
+          <option>Brouillon</option>
+          <option>Annulée</option>
+        </select>
+        <button class="btn btn-ghost btn-sm filter-reset">✕ Réinitialiser</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Date</th>
+                <th>Heure</th>
+                <th>Nom et prénom</th>
+                <th>Destination</th>
+                <th>Matricule</th>
+                <th>Conduit par</th>
+                <th>N° Ordre Mission</th>
+                <th>Objet</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-mono">001</td><td>15/05/2025</td><td>08h30</td>
+                <td><strong>Ahmed Benali</strong><br><span class="td-secondary">Inspecteur Principal</span></td>
+                <td>Rabat</td><td class="td-mono">14523-A-01</td><td>Lui-même</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-001</td>
+                <td>Réunion administrative</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">002</td><td>15/05/2025</td><td>09h00</td>
+                <td><strong>Fatima El Mansouri</strong><br><span class="td-secondary">Chef de Service</span></td>
+                <td>Casablanca</td><td class="td-mono">78230-B-05</td><td>M. Alami (Ch.)</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-002</td>
+                <td>Formation professionnelle</td>
+                <td><span class="badge badge-draft">Brouillon</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">003</td><td>14/05/2025</td><td>07h45</td>
+                <td><strong>Mohamed El Idrissi</strong><br><span class="td-secondary">Technicien Sup.</span></td>
+                <td>Fès</td><td class="td-mono">36210-C-12</td><td>Lui-même</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-003</td>
+                <td>Contrôle terrain</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">004</td><td>14/05/2025</td><td>10h15</td>
+                <td><strong>Khadija Amrani</strong><br><span class="td-secondary">Secrétaire Dir.</span></td>
+                <td>Meknès</td><td class="td-mono">52100-D-08</td><td>M. Tazi (Ch.)</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-004</td>
+                <td>Séminaire RH</td>
+                <td><span class="badge badge-cancelled">Annulée</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><span style="color:var(--t3);font-size:12px;">—</span><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">005</td><td>13/05/2025</td><td>08h00</td>
+                <td><strong>Omar Bensalah</strong><br><span class="td-secondary">Ingénieur Principal</span></td>
+                <td>Oujda</td><td class="td-mono">14523-A-01</td><td>Lui-même</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-005</td>
+                <td>Audit financier</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">006</td><td>12/05/2025</td><td>14h30</td>
+                <td><strong>Aicha El Fassi</strong><br><span class="td-secondary">Juriste</span></td>
+                <td>Tanger</td><td class="td-mono">78230-B-05</td><td>M. Alami (Ch.)</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-006</td>
+                <td>Conférence nationale</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">007</td><td>12/05/2025</td><td>09h30</td>
+                <td><strong>Youssef Laghli</strong><br><span class="td-secondary">Informaticien</span></td>
+                <td>Agadir</td><td class="td-mono">36210-C-12</td><td>Lui-même</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-007</td>
+                <td>Mission d'inspection</td>
+                <td><span class="badge badge-draft">Brouillon</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">008</td><td>11/05/2025</td><td>08h15</td>
+                <td><strong>Nadia Benkirane</strong><br><span class="td-secondary">Comptable</span></td>
+                <td>Marrakech</td><td class="td-mono">52100-D-08</td><td>Lui-même</td>
+                <td class="td-mono" style="color:var(--primary)">ORD-2025-008</td>
+                <td>Coordination RH</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a><a class="action-link warn">Annuler</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span>Affichage de 1–8 sur 312 missions</span>
+          <div class="page-btns">
+            <button class="page-btn">←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">…</button>
+            <button class="page-btn">26</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

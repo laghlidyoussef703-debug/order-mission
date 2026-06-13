@@ -1,0 +1,25 @@
+# Laravel backend
+order_mission/vendor/
+order_mission/.env
+order_mission/.env.*
+!order_mission/.env.example
+order_mission/storage/logs/*
+order_mission/storage/framework/cache/*
+order_mission/storage/framework/sessions/*
+order_mission/storage/framework/views/*
+order_mission/bootstrap/cache/*.php
+
+# React frontend
+order_mission_front/node_modules/
+order_mission_front/.env
+order_mission_front/.env.*
+!order_mission_front/.env.example
+order_mission_front/dist/
+order_mission_front/build/
+
+# General
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

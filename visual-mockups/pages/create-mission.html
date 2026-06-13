@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer une mission — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">CT</div>
+      <div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item"><span class="nav-icon">≡</span> Missions</a>
+      <a href="create-mission.html" class="nav-item active create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">AD</div>
+      <div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb"><a href="dashboard.html">Tableau de bord</a> / <a href="missions-list.html">Missions</a> / Créer</div>
+        <div class="topbar-title">Créer une mission</div>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <div class="topbar-user-name">Administrateur</div>
+            <div class="topbar-user-role">admin@commune-taza.ma</div>
+          </div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Créer une mission</h1>
+          <p>Remplissez les informations ci-dessous pour créer un nouvel ordre de mission.</p>
+        </div>
+        <div class="page-header-right">
+          <a href="missions-list.html" class="btn btn-secondary">← Retour aux missions</a>
+        </div>
+      </div>
+
+      <div class="two-col-form">
+        <!-- LEFT: FORM -->
+        <div>
+
+          <!-- SECTION 1: FONCTIONNAIRE -->
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-num">1</div>
+              <div>
+                <div class="section-title">Fonctionnaire concerné</div>
+                <div style="font-size:11px;color:var(--t2)">Sélectionnez l'employé pour cette mission</div>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="form-group">
+                <label class="form-label">Rechercher un fonctionnaire <span class="required">*</span></label>
+                <input type="text" class="form-input" value="Ahmed Benali" placeholder="Tapez un nom ou PPR…" style="border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-ring);">
+              </div>
+              <!-- Selected employee preview -->
+              <div class="preview-card selected">
+                <div class="preview-avatar">AB</div>
+                <div class="preview-info" style="flex:1;">
+                  <h4>Ahmed Benali</h4>
+                  <p>Inspecteur Principal · Service des Ressources Humaines</p>
+                  <small>CIN : AB123456 · PPR : 789012</small>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="color:var(--t3);">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: DESTINATION -->
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-num">2</div>
+              <div>
+                <div class="section-title">Destination</div>
+                <div style="font-size:11px;color:var(--t2)">Ville ou lieu de la mission</div>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="form-group" style="margin-bottom:0;position:relative;">
+                <label class="form-label">Destination <span class="required">*</span></label>
+                <input type="text" class="form-input" placeholder="Ex: Rabat, Casablanca, Fès…">
+                <!-- Suggestions dropdown -->
+                <div style="position:absolute;top:100%;left:0;right:0;background:var(--card);border:1.5px solid var(--primary);border-top:none;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow-md);z-index:10;margin-top:-2px;">
+                  <div style="padding:8px 12px;font-size:12px;font-weight:600;color:var(--t2);background:var(--bg);">Suggestions</div>
+                  <div style="padding:10px 14px;font-size:13px;background:var(--primary-lt);color:var(--primary);cursor:pointer;display:flex;align-items:center;gap:8px;">📍 Rabat — Direction Régionale</div>
+                  <div style="padding:10px 14px;font-size:13px;color:var(--t1);cursor:pointer;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);">📍 Casablanca</div>
+                  <div style="padding:10px 14px;font-size:13px;color:var(--t1);cursor:pointer;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);">📍 Fès</div>
+                  <div style="padding:10px 14px;font-size:13px;color:var(--t1);cursor:pointer;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);">📍 Meknès</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: VEHICULE -->
+          <div class="section-card" style="margin-top:16px;">
+            <div class="section-header">
+              <div class="section-num">3</div>
+              <div>
+                <div class="section-title">Véhicule</div>
+                <div style="font-size:11px;color:var(--t2)">Sélectionnez le véhicule assigné</div>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Rechercher un véhicule <span class="required">*</span></label>
+                  <input type="text" class="form-input" value="Renault Clio" placeholder="Marque ou matricule…">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Matricule (automatique)</label>
+                  <input type="text" class="form-input readonly" value="14523-A-01" readonly>
+                </div>
+              </div>
+              <!-- Vehicle preview -->
+              <div class="preview-card selected" style="gap:14px;">
+                <div style="width:44px;height:44px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🚗</div>
+                <div class="preview-info" style="flex:1;">
+                  <h4>Renault Clio</h4>
+                  <p>Citadine · 6 CV · Direction Générale</p>
+                  <small>En circulation depuis 2018</small>
+                </div>
+                <span class="badge badge-good">Bon état</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: CONDUCTEUR -->
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-num">4</div>
+              <div>
+                <div class="section-title">Conducteur</div>
+                <div style="font-size:11px;color:var(--t2)">Qui conduira le véhicule ?</div>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="form-group">
+                <label class="form-label">Mode de conduite <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option selected">
+                    <input type="radio" name="driver" checked>
+                    <div>
+                      <div class="radio-option-label">Lui-même</div>
+                      <div class="radio-option-desc">L'employé conduit son propre véhicule</div>
+                    </div>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="driver">
+                    <div>
+                      <div class="radio-option-label">Chauffeur désigné</div>
+                      <div class="radio-option-desc">Sélectionner un chauffeur de la liste</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <!-- Chauffeur selector (shown when Chauffeur selected) -->
+              <div class="form-group" style="opacity:.45;pointer-events:none;">
+                <label class="form-label">Sélectionner le chauffeur</label>
+                <input type="text" class="form-input" placeholder="Rechercher un chauffeur dans la liste des fonctionnaires…">
+              </div>
+              <!-- Info alert -->
+              <div class="alert alert-info" style="opacity:.45;">
+                <span>ℹ</span>
+                <span>Un ordre de mission sera également généré automatiquement pour le chauffeur sélectionné.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 5: INFORMATIONS COMPLEMENTAIRES -->
+          <div class="section-card">
+            <div class="section-header">
+              <div class="section-num">5</div>
+              <div>
+                <div class="section-title">Informations complémentaires</div>
+                <div style="font-size:11px;color:var(--t2)">Date, objet et notes de la mission</div>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Date de la mission <span class="required">*</span></label>
+                  <input type="date" class="form-input" value="2025-05-15">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Heure de départ</label>
+                  <input type="time" class="form-input" value="08:30">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Objet de la mission</label>
+                <input type="text" class="form-input" placeholder="Ex: Réunion administrative, Formation professionnelle…">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Personnes à bord</label>
+                  <input type="text" class="form-input" placeholder="Ex: M. Tazi, Mme Alami…">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">N° Réquisition (optionnel)</label>
+                  <input type="text" class="form-input" placeholder="Ex: REQ-2025-042">
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Observations (optionnel)</label>
+                <textarea class="form-textarea" placeholder="Remarques ou informations complémentaires sur la mission…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div style="display:flex;gap:10px;padding:20px;background:var(--card);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);">
+            <button class="btn btn-primary" style="flex:1;justify-content:center;padding:12px;">✓ &nbsp;Créer la mission</button>
+            <button class="btn btn-teal-lt" style="flex:1;justify-content:center;padding:12px;">📄 &nbsp;Créer et télécharger PDF</button>
+            <a href="missions-list.html" class="btn btn-secondary" style="padding:12px 20px;">Annuler</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: SUMMARY CARD -->
+        <div>
+          <div class="summary-card">
+            <div class="summary-header">
+              <h3>Résumé de la mission</h3>
+              <p>Aperçu avant création</p>
+            </div>
+            <div class="summary-body">
+              <div class="summary-row">
+                <span class="summary-label">Fonctionnaire</span>
+                <span class="summary-value">Ahmed Benali</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Grade</span>
+                <span class="summary-value">Inspecteur Principal</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Affectation</span>
+                <span class="summary-value">Service des Ressources Humaines</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Destination</span>
+                <span class="summary-value empty">Non renseignée</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Véhicule</span>
+                <span class="summary-value">Renault Clio (14523-A-01)</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Conducteur</span>
+                <span class="summary-value">Lui-même</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Date et heure</span>
+                <span class="summary-value">15/05/2025 à 08h30</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Statut initial</span>
+                <span class="summary-value"><span class="badge badge-draft">Brouillon</span></span>
+              </div>
+            </div>
+            <div class="summary-footer">
+              <button class="btn btn-primary w-full" style="justify-content:center;">✓ Créer la mission</button>
+              <button class="btn btn-teal-lt w-full" style="justify-content:center;">📄 Créer + PDF</button>
+            </div>
+          </div>
+
+          <!-- Progress indicator -->
+          <div class="card" style="margin-top:16px;padding:16px 20px;">
+            <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:14px;">Progression du formulaire</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</div>
+                <span style="font-size:13px;color:var(--success);font-weight:500;">1 — Fonctionnaire</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;color:var(--t3);">2</div>
+                <span style="font-size:13px;color:var(--t3);">2 — Destination</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</div>
+                <span style="font-size:13px;color:var(--success);font-weight:500;">3 — Véhicule</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</div>
+                <span style="font-size:13px;color:var(--success);font-weight:500;">4 — Conducteur</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:20px;height:20px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;color:var(--t3);">5</div>
+                <span style="font-size:13px;color:var(--t3);">5 — Informations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px;padding:14px 16px;background:var(--bg);">
+            <p style="font-size:11px;color:var(--t3);"><span style="color:var(--danger);">*</span> Champs obligatoires. Les autres champs peuvent être complétés ultérieurement par l'administration.</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

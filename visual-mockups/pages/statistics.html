@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">CT</div><div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item"><span class="nav-icon">≡</span> Missions</a>
+      <a href="create-mission.html" class="nav-item create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item active"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user"><div class="user-avatar">AD</div><div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb"><a href="dashboard.html">Accueil</a> / Statistiques</div>
+        <div class="topbar-title">Statistiques</div>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <div class="topbar-user-info"><div class="topbar-user-name">Administrateur</div><div class="topbar-user-role">admin@commune-taza.ma</div></div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Statistiques</h1>
+          <p>Analyse et suivi des missions — Commune de Taza</p>
+        </div>
+        <div class="page-header-right">
+          <select class="form-select" style="width:auto;">
+            <option>📅 Ce mois-ci — Mai 2025</option>
+            <option>Cette année — 2025</option>
+            <option>Année 2024</option>
+            <option>Personnalisé…</option>
+          </select>
+          <button class="btn btn-secondary">📥 Exporter rapport</button>
+        </div>
+      </div>
+
+      <!-- Filter period bar -->
+      <div class="filter-bar" style="margin-bottom:24px;">
+        <span style="font-size:12px;font-weight:600;color:var(--t2);">Période :</span>
+        <input type="date" class="form-input" value="2025-05-01" style="width:160px;padding:7px 12px;">
+        <span style="color:var(--t2);">→</span>
+        <input type="date" class="form-input" value="2025-05-31" style="width:160px;padding:7px 12px;">
+        <select class="form-select" style="width:auto;"><option>Tous véhicules</option><option>14523-A-01</option></select>
+        <select class="form-select" style="width:auto;"><option>Tous fonctionnaires</option><option>Ahmed Benali</option></select>
+        <button class="btn btn-primary btn-sm">Appliquer</button>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid" style="margin-bottom:24px;">
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--primary)"></div>
+          <div class="kpi-icon" style="background:var(--primary-lt);color:var(--primary)">📋</div>
+          <div class="kpi-label">Total missions (mois)</div>
+          <div class="kpi-value">47</div>
+          <div class="kpi-trend up">↑ +34% vs avril</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--success)"></div>
+          <div class="kpi-icon" style="background:var(--success-lt);color:var(--success)">✓</div>
+          <div class="kpi-label">Missions validées</div>
+          <div class="kpi-value">44</div>
+          <div class="kpi-trend up">Taux : 93.6 %</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--warning)"></div>
+          <div class="kpi-icon" style="background:var(--warning-lt);color:var(--warning)">⏱</div>
+          <div class="kpi-label">Durée moy. mission</div>
+          <div class="kpi-value">3.2j</div>
+          <div class="kpi-trend">jours en moyenne</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--info)"></div>
+          <div class="kpi-icon" style="background:var(--info-lt);color:var(--info)">🚗</div>
+          <div class="kpi-label">Km parcourus (mois)</div>
+          <div class="kpi-value">8 420</div>
+          <div class="kpi-trend">kilomètres ce mois</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--danger)"></div>
+          <div class="kpi-icon" style="background:var(--danger-lt);color:var(--danger)">✕</div>
+          <div class="kpi-label">Annulations</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-trend down">Taux : 6.4 %</div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="grid-2" style="margin-bottom:20px;">
+
+        <!-- Bar chart: missions by month -->
+        <div class="card">
+          <div class="card-header"><div><h3>Missions par mois — 2025</h3><p>Évolution mensuelle du nombre de missions</p></div></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding-bottom:4px;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;color:var(--t2);font-weight:600;">28</span>
+                <div style="width:100%;height:56px;background:var(--primary);border-radius:4px 4px 0 0;opacity:.65;"></div>
+                <span style="font-size:9px;color:var(--t3);">Jan</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;color:var(--t2);font-weight:600;">32</span>
+                <div style="width:100%;height:64px;background:var(--primary);border-radius:4px 4px 0 0;opacity:.7;"></div>
+                <span style="font-size:9px;color:var(--t3);">Fév</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;color:var(--t2);font-weight:600;">35</span>
+                <div style="width:100%;height:70px;background:var(--primary);border-radius:4px 4px 0 0;opacity:.75;"></div>
+                <span style="font-size:9px;color:var(--t3);">Mar</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;color:var(--t2);font-weight:600;">31</span>
+                <div style="width:100%;height:62px;background:var(--primary);border-radius:4px 4px 0 0;opacity:.7;"></div>
+                <span style="font-size:9px;color:var(--t3);">Avr</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;font-weight:700;color:var(--primary);">47</span>
+                <div style="width:100%;height:94px;background:var(--primary);border-radius:4px 4px 0 0;border:2px solid var(--primary-mid);"></div>
+                <span style="font-size:9px;font-weight:700;color:var(--primary);">Mai ●</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <span style="font-size:10px;color:var(--t3);font-weight:600;">—</span>
+                <div style="width:100%;height:4px;background:var(--border);border-radius:4px 4px 0 0;"></div>
+                <span style="font-size:9px;color:var(--t3);">Jun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pie-like breakdown -->
+        <div class="card">
+          <div class="card-header"><div><h3>Répartition par statut</h3><p>Missions de ce mois (47 total)</p></div></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:24px;">
+              <!-- Donut chart CSS -->
+              <div style="position:relative;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--success) 0% 93.6%, var(--warning) 93.6% 97.9%, var(--danger) 97.9% 100%);flex-shrink:0;">
+                <div style="position:absolute;inset:20px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                  <span style="font-size:20px;font-weight:700;color:var(--t1);">47</span>
+                  <span style="font-size:9px;color:var(--t2);">total</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:12px;height:12px;border-radius:3px;background:var(--success);flex-shrink:0;"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--t1);">Valides : 44</div>
+                    <div style="font-size:11px;color:var(--t2);">93.6 % des missions</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:12px;height:12px;border-radius:3px;background:var(--warning);flex-shrink:0;"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--t1);">Brouillons : 2</div>
+                    <div style="font-size:11px;color:var(--t2);">4.3 % des missions</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:12px;height:12px;border-radius:3px;background:var(--danger);flex-shrink:0;"></div>
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--t1);">Annulées : 3</div>
+                    <div style="font-size:11px;color:var(--t2);">6.4 % des missions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TABLES ROW -->
+      <div class="grid-2">
+
+        <!-- Top Vehicles table -->
+        <div class="card">
+          <div class="card-header"><div><h3>Top véhicules — Mai 2025</h3><p>Par nombre de missions</p></div></div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Matricule</th><th>Véhicule</th><th>Missions</th><th>Km</th><th>Taux utilisation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="td-mono">14523-A-01</td><td>Renault Clio</td><td style="font-weight:700;color:var(--primary)">14</td><td>2 340</td><td><div class="progress-bar-wrap" style="width:120px;"><div class="progress-bar-fill" style="width:90%"></div></div></td></tr>
+                <tr><td class="td-mono">78230-B-05</td><td>Toyota Hilux</td><td style="font-weight:700;color:var(--primary)">11</td><td>3 100</td><td><div class="progress-bar-wrap" style="width:120px;"><div class="progress-bar-fill" style="width:70%"></div></div></td></tr>
+                <tr><td class="td-mono">91430-E-03</td><td>Renault Express</td><td style="font-weight:700;color:var(--primary)">8</td><td>1 890</td><td><div class="progress-bar-wrap" style="width:120px;"><div class="progress-bar-fill" style="width:55%"></div></div></td></tr>
+                <tr><td class="td-mono">52100-D-08</td><td>Dacia Logan</td><td style="font-weight:700;color:var(--primary)">5</td><td>750</td><td><div class="progress-bar-wrap" style="width:120px;"><div class="progress-bar-fill" style="width:32%"></div></div></td></tr>
+                <tr><td class="td-mono">36210-C-12</td><td>Peugeot 208</td><td style="color:var(--t3);">0</td><td style="color:var(--t3);">—</td><td><div class="progress-bar-wrap" style="width:120px;"><div class="progress-bar-fill" style="width:0%"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Top Employees table -->
+        <div class="card">
+          <div class="card-header"><div><h3>Top fonctionnaires — Mai 2025</h3><p>Par nombre de missions</p></div></div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Fonctionnaire</th><th>Grade</th><th>Missions</th><th>Destinations</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="preview-avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;">AB</div><strong>Ahmed Benali</strong></div></td>
+                  <td class="td-secondary">Inspecteur Principal</td>
+                  <td style="font-weight:700;color:var(--primary)">9</td>
+                  <td class="td-secondary">Rabat, Casa, Fès</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="preview-avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;background:#2563eb;">FM</div><strong>Fatima El Mansouri</strong></div></td>
+                  <td class="td-secondary">Chef de Service</td>
+                  <td style="font-weight:700;color:var(--primary)">7</td>
+                  <td class="td-secondary">Casa, Tanger, Rabat</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="preview-avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;background:#d97706;">MI</div><strong>Mohamed El Idrissi</strong></div></td>
+                  <td class="td-secondary">Technicien Sup.</td>
+                  <td style="font-weight:700;color:var(--primary)">6</td>
+                  <td class="td-secondary">Fès, Oujda</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="preview-avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;background:#7c3aed;">OB</div><strong>Omar Bensalah</strong></div></td>
+                  <td class="td-secondary">Ingénieur Principal</td>
+                  <td style="font-weight:700;color:var(--primary)">5</td>
+                  <td class="td-secondary">Oujda, Marrakech</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="preview-avatar" style="width:28px;height:28px;font-size:10px;flex-shrink:0;background:#059669;">KA</div><strong>Khadija Amrani</strong></div></td>
+                  <td class="td-secondary">Secrétaire Dir.</td>
+                  <td style="font-weight:700;color:var(--primary)">4</td>
+                  <td class="td-secondary">Meknès, Fès</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

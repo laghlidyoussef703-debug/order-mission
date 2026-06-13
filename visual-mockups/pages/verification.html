@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification d'authenticité — Commune de Taza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body { background: #f1f5f9; }
+    .verif-page { padding: 32px 20px; }
+    .verif-title { text-align:center; margin-bottom: 32px; }
+    .verif-title h1 { font-size: 20px; font-weight: 700; color: var(--t1); }
+    .verif-title p  { font-size: 13px; color: var(--t2); margin-top: 4px; }
+    .verif-states { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+    .verif-phone {
+      width: 390px; background: #fff; border-radius: 20px;
+      overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.14);
+      border: 1px solid #e2e8f0; flex-shrink: 0;
+    }
+    .state-label {
+      text-align: center; font-size: 12px; font-weight: 600;
+      color: var(--t2); margin-top: 12px; letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .back-link { text-align:center; margin-top:32px; }
+  </style>
+</head>
+<body>
+  <div class="verif-page">
+    <div class="verif-title">
+      <h1>Vérification publique d'authenticité</h1>
+      <p>Page publique — 3 états possibles · Format mobile 390px · Aucune authentification requise</p>
+    </div>
+
+    <div class="verif-states">
+
+      <!-- ====== STATE 1: VALID ====== -->
+      <div>
+        <div class="verif-phone">
+          <!-- Header -->
+          <div class="verif-header">
+            <div class="verif-header-text">
+              <h2>Commune de Taza</h2>
+              <p>Vérification d'ordre de mission</p>
+            </div>
+            <div class="verif-header-icon">🏛️</div>
+          </div>
+
+          <!-- Status banner -->
+          <div class="verif-status-banner" style="background:var(--success-lt);">
+            <div class="verif-icon-circle" style="background:var(--success);">✓</div>
+            <div class="verif-status-title" style="color:var(--success);">Mission valide</div>
+            <span class="badge badge-valid" style="font-size:12px;padding:5px 16px;">DOCUMENT AUTHENTIQUE</span>
+            <div class="verif-status-time">Vérifiée le 20 mai 2025 à 10h34</div>
+          </div>
+
+          <!-- Data card -->
+          <div class="verif-data-card">
+            <div class="verif-data-header">Informations de la mission</div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">N° Ordre de mission</span>
+              <span class="verif-data-value" style="font-family:monospace;color:var(--primary);">ORD-2025-001</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Nom et prénom</span>
+              <span class="verif-data-value">Ahmed Benali</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Destination</span>
+              <span class="verif-data-value">Rabat — Direction Régionale</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Matricule véhicule</span>
+              <span class="verif-data-value" style="font-family:monospace;">14523-A-01</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Date de mission</span>
+              <span class="verif-data-value">15 mai 2025 à 08h30</span>
+            </div>
+            <div class="verif-data-row" style="border:none;">
+              <span class="verif-data-label">Statut officiel</span>
+              <span class="verif-data-value"><span class="badge badge-valid">Valide</span></span>
+            </div>
+          </div>
+
+          <!-- QR -->
+          <div style="display:flex;flex-direction:column;align-items:center;padding:20px;gap:8px;">
+            <div style="width:100px;height:100px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:56px;">▦</div>
+            <div style="font-size:10px;color:var(--t3);text-align:center;">Document authentique vérifié par le système officiel<br>de la Commune de Taza</div>
+          </div>
+
+          <div class="verif-footer">Commune de Taza · Système de vérification officiel</div>
+        </div>
+        <div class="state-label">✅ État 1 — Mission valide</div>
+      </div>
+
+      <!-- ====== STATE 2: CANCELLED ====== -->
+      <div>
+        <div class="verif-phone">
+          <div class="verif-header">
+            <div class="verif-header-text"><h2>Commune de Taza</h2><p>Vérification d'ordre de mission</p></div>
+            <div class="verif-header-icon">🏛️</div>
+          </div>
+
+          <div class="verif-status-banner" style="background:var(--warning-lt);">
+            <div class="verif-icon-circle" style="background:var(--warning);font-size:26px;">✕</div>
+            <div class="verif-status-title" style="color:var(--warning);">Mission annulée</div>
+            <span class="badge badge-cancelled" style="font-size:12px;padding:5px 16px;">DOCUMENT ANNULÉ</span>
+            <div class="verif-status-time">Vérifiée le 20 mai 2025 à 10h41</div>
+          </div>
+
+          <div class="verif-data-card">
+            <div class="verif-data-header">Informations de la mission</div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">N° Ordre de mission</span>
+              <span class="verif-data-value" style="font-family:monospace;color:var(--primary);">ORD-2025-004</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Nom et prénom</span>
+              <span class="verif-data-value">Khadija Amrani</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Destination</span>
+              <span class="verif-data-value">Meknès</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Matricule véhicule</span>
+              <span class="verif-data-value" style="font-family:monospace;">52100-D-08</span>
+            </div>
+            <div class="verif-data-row">
+              <span class="verif-data-label">Date de mission</span>
+              <span class="verif-data-value">14 mai 2025</span>
+            </div>
+            <div class="verif-data-row" style="border:none;">
+              <span class="verif-data-label">Statut officiel</span>
+              <span class="verif-data-value"><span class="badge badge-cancelled">Annulée</span></span>
+            </div>
+          </div>
+
+          <!-- Warning notice -->
+          <div style="margin:0 16px 16px;padding:14px 16px;background:var(--warning-lt);border:1px solid var(--warning);border-left:4px solid var(--warning);border-radius:var(--radius);">
+            <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:4px;">⚠ Avis d'annulation officiel</div>
+            <div style="font-size:11px;color:#92400e;line-height:1.5;">Ce document a été officiellement annulé par l'administration de la Commune de Taza. Il ne doit pas être utilisé ou accepté comme justificatif.</div>
+          </div>
+
+          <div class="verif-footer">Commune de Taza · Ce document est annulé · Ne pas accepter</div>
+        </div>
+        <div class="state-label">⚠️ État 2 — Mission annulée</div>
+      </div>
+
+      <!-- ====== STATE 3: NOT FOUND ====== -->
+      <div>
+        <div class="verif-phone">
+          <div class="verif-header">
+            <div class="verif-header-text"><h2>Commune de Taza</h2><p>Vérification d'ordre de mission</p></div>
+            <div class="verif-header-icon">🏛️</div>
+          </div>
+
+          <div class="verif-status-banner" style="background:var(--danger-lt);">
+            <div class="verif-icon-circle" style="background:var(--danger);font-size:28px;">!</div>
+            <div class="verif-status-title" style="color:var(--danger);">Document introuvable</div>
+            <span class="badge badge-cancelled" style="font-size:12px;padding:5px 14px;">NON RECONNU</span>
+            <div class="verif-status-time">Vérification du 20 mai 2025</div>
+          </div>
+
+          <!-- Warning card -->
+          <div style="margin:0 16px 16px;padding:20px;background:var(--danger-lt);border:1px solid var(--danger);border-left:4px solid var(--danger);border-radius:var(--radius);">
+            <div style="font-size:14px;font-weight:700;color:var(--danger);margin-bottom:8px;">Ce document n'est pas reconnu</div>
+            <div style="font-size:12px;color:#991b1b;line-height:1.6;">
+              Le code QR scanné ne correspond à aucun ordre de mission enregistré dans notre système officiel.<br><br>
+              Cela peut indiquer que :<br>
+              • Le document a été falsifié ou modifié<br>
+              • Le QR code est endommagé<br>
+              • Le document n'appartient pas à ce système
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-secondary w-full" style="justify-content:center;padding:12px;">🔍 Réessayer la vérification</button>
+            <button class="btn btn-danger w-full" style="justify-content:center;padding:12px;">📞 Contacter la Commune</button>
+          </div>
+
+          <!-- Contact info -->
+          <div style="margin:0 16px 16px;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-size:12px;font-weight:600;color:var(--t1);margin-bottom:6px;">Service des Ressources Humaines</div>
+            <div style="font-size:11px;color:var(--t2);line-height:1.6;">
+              📧 rh@commune-taza.ma<br>
+              📞 035 XX XX XX<br>
+              🕐 Lun–Ven · 8h30 – 16h30
+            </div>
+          </div>
+
+          <div class="verif-footer" style="color:var(--danger);">En cas de doute, n'acceptez pas ce document</div>
+        </div>
+        <div class="state-label">❌ État 3 — Document introuvable</div>
+      </div>
+
+    </div>
+
+    <div class="back-link">
+      <a href="../index.html" class="btn btn-secondary" style="margin-top:16px;">← Retour à l'accueil des maquettes</a>
+    </div>
+  </div>
+</body>
+</html>

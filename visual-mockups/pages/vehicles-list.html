@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Véhicules — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">CT</div><div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item"><span class="nav-icon">≡</span> Missions</a>
+      <a href="create-mission.html" class="nav-item create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item active"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user"><div class="user-avatar">AD</div><div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb"><a href="dashboard.html">Accueil</a> / Véhicules</div>
+        <div class="topbar-title">Véhicules</div>
+      </div>
+      <div class="topbar-search">🔍 &nbsp;Rechercher un véhicule...</div>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <div class="topbar-user-info"><div class="topbar-user-name">Administrateur</div><div class="topbar-user-role">admin@commune-taza.ma</div></div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Parc automobile</h1>
+          <p>24 véhicules enregistrés · 18 en service actif</p>
+        </div>
+        <div class="page-header-right">
+          <button class="btn btn-primary">＋ Ajouter un véhicule</button>
+          <button class="btn btn-secondary">📥 Exporter</button>
+        </div>
+      </div>
+
+      <!-- KPI mini row -->
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="kpi-card" style="padding:14px 16px;">
+          <div class="kpi-accent" style="background:var(--primary)"></div>
+          <div class="kpi-label">Total</div><div class="kpi-value" style="font-size:22px;">24</div>
+        </div>
+        <div class="kpi-card" style="padding:14px 16px;">
+          <div class="kpi-accent" style="background:var(--success)"></div>
+          <div class="kpi-label">En service</div><div class="kpi-value" style="font-size:22px;color:var(--success)">18</div>
+        </div>
+        <div class="kpi-card" style="padding:14px 16px;">
+          <div class="kpi-accent" style="background:var(--warning)"></div>
+          <div class="kpi-label">En réparation</div><div class="kpi-value" style="font-size:22px;color:var(--warning)">4</div>
+        </div>
+        <div class="kpi-card" style="padding:14px 16px;">
+          <div class="kpi-accent" style="background:var(--danger)"></div>
+          <div class="kpi-label">Hors service</div><div class="kpi-value" style="font-size:22px;color:var(--danger)">2</div>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="filter-search">🔍 &nbsp;<input type="text" placeholder="Marque, matricule, type..." style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;width:200px;"></div>
+        <select class="form-select" style="width:auto;"><option>Type de véhicule</option><option>Citadine</option><option>4×4</option><option>Camionnette</option></select>
+        <select class="form-select" style="width:auto;"><option>État</option><option>Bon état</option><option>En réparation</option><option>Hors service</option></select>
+        <select class="form-select" style="width:auto;"><option>Affectation</option><option>Direction Générale</option><option>Service Technique</option></select>
+        <button class="btn btn-ghost btn-sm filter-reset">✕ Réinitialiser</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>N°</th><th>Marque</th><th>Type</th><th>PF (CV)</th><th>Matricule</th>
+                <th>Date circulation</th><th>État</th><th>Prix acquis (DH)</th><th>Affectation</th><th>Missions / mois</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-mono">001</td><td><strong>Renault Clio</strong></td><td>Citadine</td><td>6</td>
+                <td class="td-mono">14523-A-01</td><td>12/03/2018</td>
+                <td><span class="badge badge-good">Bon état</span></td><td>148 000</td><td>Direction Générale</td><td style="font-weight:600;color:var(--primary)">14</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">002</td><td><strong>Toyota Hilux</strong></td><td>4×4</td><td>12</td>
+                <td class="td-mono">78230-B-05</td><td>08/07/2020</td>
+                <td><span class="badge badge-good">Bon état</span></td><td>320 000</td><td>Service Technique</td><td style="font-weight:600;color:var(--primary)">11</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">003</td><td><strong>Peugeot 208</strong></td><td>Citadine</td><td>6</td>
+                <td class="td-mono">36210-C-12</td><td>15/01/2019</td>
+                <td><span class="badge badge-repair">En réparation</span></td><td>162 000</td><td>Service Financier</td><td style="color:var(--t3)">0</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">004</td><td><strong>Dacia Logan</strong></td><td>Berline</td><td>7</td>
+                <td class="td-mono">52100-D-08</td><td>22/09/2017</td>
+                <td><span class="badge badge-good">Bon état</span></td><td>98 000</td><td>Service RH</td><td style="font-weight:600;color:var(--primary)">5</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">005</td><td><strong>Renault Express</strong></td><td>Camionnette</td><td>9</td>
+                <td class="td-mono">91430-E-03</td><td>05/04/2021</td>
+                <td><span class="badge badge-good">Bon état</span></td><td>185 000</td><td>Service Technique</td><td style="font-weight:600;color:var(--primary)">8</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">006</td><td><strong>Volkswagen Polo</strong></td><td>Citadine</td><td>6</td>
+                <td class="td-mono">63820-F-11</td><td>18/06/2016</td>
+                <td><span class="badge" style="background:#fef2f2;color:#dc2626;border-color:#dc2626;">Hors service</span></td><td>135 000</td><td>Dir. Administrative</td><td style="color:var(--t3)">0</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span>Affichage de 1–6 sur 24 véhicules</span>
+          <div class="page-btns">
+            <button class="page-btn">←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

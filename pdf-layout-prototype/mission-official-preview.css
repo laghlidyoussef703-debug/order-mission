@@ -1,0 +1,396 @@
+/* ============================================================
+   Mission Order - Official Visual Prototype
+   Commune de Taza - PDF Layout Prototype Phase
+   A4 portrait, mm-based absolute positioning
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #4a4a4a;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* --- A4 paper --- */
+.paper {
+  width: 210mm;
+  height: 297mm;
+  background: white;
+  position: relative;
+  margin: 20px auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  overflow: hidden;
+}
+
+/* ============================================================
+   1. HEADER (y ~ 14mm to 38mm)
+   ============================================================ */
+
+.header-left {
+  position: absolute;
+  left: 18mm;
+  top: 17mm;
+  text-align: left;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+
+.header-logo {
+  position: absolute;
+  left: 50%;
+  top: 12mm;
+  transform: translateX(-50%);
+  width: 20mm;
+  height: 20mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.header-logo .crown {
+  font-size: 14px;
+  display: block;
+}
+
+.header-right {
+  position: absolute;
+  right: 14mm;
+  top: 15mm;
+  width: 48mm;
+  text-align: right;
+  direction: rtl;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  font-family: "Traditional Arabic", "Arial", "Tahoma", sans-serif;
+}
+
+/* Horizontal separator line under header */
+.header-line {
+  position: absolute;
+  left: 10mm;
+  right: 10mm;
+  top: 39mm;
+  border-top: 1px solid #000;
+}
+
+/* ============================================================
+   2. BARCODE / NUMBER / QR (y ~ 45mm to 60mm)
+   ============================================================ */
+
+.barcode {
+  position: absolute;
+  left: 22mm;
+  top: 46mm;
+  width: 43mm;
+  height: 10mm;
+  background-image: repeating-linear-gradient(
+    to right,
+    #000 0,
+    #000 1px,
+    #fff 1px,
+    #fff 2px,
+    #000 2px,
+    #000 4px,
+    #fff 4px,
+    #fff 5px,
+    #000 5px,
+    #000 6px,
+    #fff 6px,
+    #fff 8px,
+    #000 8px,
+    #000 9px,
+    #fff 9px,
+    #fff 11px
+  );
+}
+
+.number-line {
+  position: absolute;
+  left: 12mm;
+  top: 58mm;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.number-line .n-symbol {
+  font-style: italic;
+  font-weight: normal;
+  margin-right: 4mm;
+}
+
+.number-line .digits {
+  letter-spacing: 2px;
+  margin: 0 4mm;
+}
+
+.qr {
+  position: absolute;
+  left: 176mm;
+  top: 45mm;
+  width: 23mm;
+  height: 23mm;
+  background: #fff;
+  border: 1px solid #000;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  padding: 1mm;
+  gap: 0;
+  box-sizing: border-box;
+}
+
+.qr span {
+  background: #000;
+}
+
+.qr i {
+  background: #fff;
+}
+
+/* ============================================================
+   3. TITLE - ORDRE DE MISSION (y ~ 68mm)
+   ============================================================ */
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68mm;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  font-style: italic;
+  text-transform: uppercase;
+  text-decoration: underline;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   4. MAIN FIELD BLOCK (y ~ 88mm onward, 10mm row height)
+   ============================================================ */
+
+.field {
+  position: absolute;
+  left: 10mm;
+  width: 165mm;
+  height: 10mm;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: flex;
+  align-items: flex-end;
+}
+
+.field .label {
+  white-space: nowrap;
+  padding-right: 2mm;
+}
+
+.field .dots {
+  flex: 1;
+  border-bottom: 2px dotted #000;
+  height: 0;
+  margin-bottom: 3px;
+}
+
+.f-prescrit  { top: 88mm; }
+.f-grade     { top: 96mm; }
+.f-affect    { top: 104mm; }
+.f-rendre    { top: 112mm; }
+.f-transport { top: 120mm; }
+.f-objet     { top: 128mm; }
+
+/* Objet de la mission has two dotted lines.
+   This second line starts where the first dotted line starts (after the label),
+   so it visually aligns with the row above. */
+.f-objet-extra {
+  position: absolute;
+  left: 58mm;
+  width: 118mm;
+  top: 137mm;
+  height: 0;
+  border-bottom: 1.5px dotted #000;
+}
+
+/* ============================================================
+   5. SIGNATURE BLOCK (right side, y ~ 156mm)
+   ============================================================ */
+
+.signature {
+  position: absolute;
+  left: 126mm;
+  top: 138mm;
+  font-size: 13.5px;
+  font-weight: normal;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.signature .line1 { font-weight: normal; }
+.signature .line2 { font-weight: normal; }
+.signature .line3 { font-weight: normal; }
+
+/* ============================================================
+   6. MIDDLE DASHED SEPARATOR (y ~ 175mm)
+   ============================================================ */
+
+.separator {
+  position: absolute;
+  left: 32mm;
+  width: 145mm;
+  top: 168mm;
+  border-top: 1px dashed #000;
+}
+
+/* ============================================================
+   7. VISA / STAMP SECTION (lower half)
+   ============================================================ */
+
+.visa-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  font-size: 15px;
+}
+
+.visa-title {
+  position: absolute;
+  left: 54mm;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.visa-le {
+  position: absolute;
+  left: 42mm;
+  font-size: 14px;
+}
+
+.visa-a {
+  position: absolute;
+  left: 83mm;
+  font-size: 14px;
+}
+
+.stamp-box {
+  position: absolute;
+  left: 110mm;
+  width: 52mm;
+  height: 32mm;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.stamp-box .stamp-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Row 1 - Depart de Taza */
+.row1 .visa-title { top: 183mm; }
+.row1 .visa-le    { top: 191mm; }
+.row1 .visa-a     { top: 191mm; }
+.row1 .stamp-box  { top: 173mm; }
+
+/* Row 2 - Arrivee a Fes */
+.row2 .visa-title { top: 219mm; }
+.row2 .visa-le    { top: 227mm; }
+.row2 .visa-a     { top: 227mm; }
+.row2 .stamp-box  { top: 207mm; }
+
+/* Row 3 - Retour a Taza */
+.row3 .visa-title { top: 255mm; }
+.row3 .visa-le    { top: 263mm; }
+.row3 .visa-a     { top: 263mm; }
+.row3 .stamp-box  { top: 241mm; }
+
+/* ============================================================
+   8. FOOTER (y ~ 278mm to 290mm)
+   ============================================================ */
+
+.footer-line-left {
+  position: absolute;
+  left: 18mm;
+  top: 279mm;
+  width: 88mm;
+  border-top: 1px solid #000;
+}
+
+.footer-line-right {
+  position: absolute;
+  left: 112mm;
+  top: 279mm;
+  width: 88mm;
+  border-top: 1px solid #000;
+}
+
+.footer-left {
+  position: absolute;
+  left: 20mm;
+  top: 282mm;
+  width: 80mm;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.footer-right {
+  position: absolute;
+  left: 124mm;
+  top: 282mm;
+  width: 75mm;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: right;
+  direction: rtl;
+}
+
+.footer-right .ltr {
+  direction: ltr;
+  display: inline-block;
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+
+@media print {
+  html, body { background: #fff; }
+  .paper {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}

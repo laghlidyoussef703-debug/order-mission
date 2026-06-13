@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Order - Official Visual Prototype</title>
+  <link rel="stylesheet" href="mission-official-preview.css" />
+</head>
+<body>
+
+  <div class="paper">
+
+    <!-- ===================== 1. HEADER ===================== -->
+    <div class="header-left">
+      ROYAUME DU MAROC<br>
+      MINISTERE DE L'INTERIEUR<br>
+      PROVINCE DE TAZA<br>
+      COMMUNE DE TAZA
+    </div>
+
+    <div class="header-logo">
+      <span class="crown">&#9818;</span>
+      <span>TAZA</span>
+    </div>
+
+    <div class="header-right">
+      المملكة المغربية<br>
+      وزارة الداخلية<br>
+      عمالة إقليم تازة<br>
+      جماعة تازة
+    </div>
+
+    <div class="header-line"></div>
+
+    <!-- ===================== 2. BARCODE / NUMBER / QR ===================== -->
+    <div class="barcode"></div>
+
+    <div class="number-line">
+      <span class="n-symbol">N&deg;</span>
+      <span class="digits">1 3 0 / 2 0 2 3</span>
+      <span class="suffix">/OM/SRH.</span>
+    </div>
+
+    <!-- Fake QR using an 11x11 grid -->
+    <div class="qr">
+      <!-- Row 1 -->
+      <span></span><span></span><span></span><span></span><span></span><i></i><span></span><i></i><span></span><span></span><span></span>
+      <!-- Row 2 -->
+      <span></span><i></i><i></i><i></i><span></span><span></span><i></i><span></span><span></span><i></i><span></span>
+      <!-- Row 3 -->
+      <span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span>
+      <!-- Row 4 -->
+      <span></span><i></i><span></span><i></i><span></span><span></span><i></i><span></span><i></i><i></i><span></span>
+      <!-- Row 5 -->
+      <span></span><i></i><i></i><i></i><span></span><i></i><span></span><i></i><span></span><span></span><span></span>
+      <!-- Row 6 -->
+      <i></i><span></span><span></span><span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i>
+      <!-- Row 7 -->
+      <span></span><span></span><i></i><span></span><span></span><i></i><span></span><i></i><span></span><i></i><span></span>
+      <!-- Row 8 -->
+      <span></span><i></i><span></span><i></i><i></i><span></span><i></i><span></span><i></i><span></span><span></span>
+      <!-- Row 9 -->
+      <span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span>
+      <!-- Row 10 -->
+      <span></span><i></i><i></i><i></i><span></span><span></span><i></i><span></span><span></span><i></i><span></span>
+      <!-- Row 11 -->
+      <span></span><span></span><span></span><span></span><span></span><i></i><span></span><i></i><span></span><span></span><span></span>
+    </div>
+
+    <!-- ===================== 3. TITLE ===================== -->
+    <div class="title">Ordre de Mission</div>
+
+    <!-- ===================== 4. MAIN FIELDS ===================== -->
+    <div class="field f-prescrit">
+      <span class="label">IL EST PRESCRIT A M :</span>
+      <span class="dots"></span>
+    </div>
+
+    <div class="field f-grade">
+      <span class="label">GRADE :</span>
+      <span class="dots"></span>
+    </div>
+
+    <div class="field f-affect">
+      <span class="label">AFFECTATION :</span>
+      <span class="dots"></span>
+    </div>
+
+    <div class="field f-rendre">
+      <span class="label">DE SE RENDRE A :</span>
+      <span class="dots"></span>
+    </div>
+
+    <div class="field f-transport">
+      <span class="label">MOYEN DE TRANSPORT :</span>
+      <span class="dots"></span>
+    </div>
+
+    <div class="field f-objet">
+      <span class="label">OBJET DE LA MISSION :</span>
+      <span class="dots"></span>
+    </div>
+
+    <!-- Second dotted line for objet de la mission -->
+    <div class="f-objet-extra"></div>
+
+    <!-- ===================== 5. SIGNATURE BLOCK ===================== -->
+    <div class="signature">
+      <div class="line1">TAZA LE :</div>
+      <div class="line2">LE PRESIDENT DU CONSEIL</div>
+      <div class="line3">COMMUNAL DE TAZA</div>
+    </div>
+
+    <!-- ===================== 6. MIDDLE DASHED SEPARATOR ===================== -->
+    <div class="separator"></div>
+
+    <!-- ===================== 7. VISA / STAMP SECTION ===================== -->
+
+    <!-- Row 1 : VU AU DEPART DE TAZA -->
+    <div class="visa-row row1">
+      <div class="visa-title">VU AU DEPART DE TAZA</div>
+      <div class="visa-le">LE :</div>
+      <div class="visa-a">à :</div>
+      <div class="stamp-box"></div>
+    </div>
+
+    <!-- Row 2 : VU A L'ARRIVEE A FES -->
+    <div class="visa-row row2">
+      <div class="visa-title">VU A L'ARRIVEE A FES</div>
+      <div class="visa-le">LE :</div>
+      <div class="visa-a">à :</div>
+      <div class="stamp-box">
+        <span class="stamp-text">Cachet de l'établissement d'accueil</span>
+      </div>
+    </div>
+
+    <!-- Row 3 : VU AU RETOUR A TAZA -->
+    <div class="visa-row row3">
+      <div class="visa-title">VU AU RETOUR A TAZA</div>
+      <div class="visa-le">LE :</div>
+      <div class="visa-a">à :</div>
+      <div class="stamp-box"></div>
+    </div>
+
+    <!-- ===================== 8. FOOTER ===================== -->
+    <div class="footer-line-left"></div>
+    <div class="footer-line-right"></div>
+
+    <div class="footer-left">
+      Commune de Taza, Place 20 août, Taza.<br>
+      E-mail : commune.u.taza@gmail.com<br>
+      Site web : www.tazacommune.com
+    </div>
+
+    <div class="footer-right">
+      جماعـة تـازة، العنوان: ساحة 20 غشت- تازة<br>
+      <span class="ltr">commune.u.taza@gmail.com</span> :البريد الإلكتروني<br>
+      <span class="ltr">www.tazacommune.com</span> :الموقع الرسمي
+    </div>
+
+  </div>
+
+</body>
+</html>

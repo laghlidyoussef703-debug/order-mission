@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquettes Visuelles — Système de Gestion des Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; min-height: 100vh; }
+    .hero {
+      background: linear-gradient(135deg, #0c4a43 0%, #0f766e 60%, #0d9488 100%);
+      padding: 56px 48px 48px; color: #fff;
+    }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 14px; font-size: 12px; font-weight: 600; letter-spacing: .04em; margin-bottom: 20px; }
+    .hero h1 { font-size: 32px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+    .hero p  { font-size: 15px; color: rgba(255,255,255,.75); max-width: 560px; }
+    .hero-meta { display: flex; gap: 32px; margin-top: 28px; }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+    .hero-meta-label { font-size: 11px; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .06em; }
+    .hero-meta-value { font-size: 14px; font-weight: 600; color: #fff; }
+    .pages-grid { padding: 40px 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .page-card {
+      background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06); overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .page-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.12); transform: translateY(-2px); }
+    .page-card a { text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%; }
+    .card-thumb {
+      height: 140px; display: flex; align-items: center; justify-content: center;
+      font-size: 52px; position: relative; overflow: hidden;
+    }
+    .card-info { padding: 16px 18px 18px; flex: 1; }
+    .card-info h3 { font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 4px; }
+    .card-info p  { font-size: 12px; color: #64748b; line-height: 1.4; }
+    .card-tag {
+      display: inline-block; margin-top: 10px;
+      padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 600;
+    }
+    .tag-main   { background: #f0fdfa; color: #0f766e; border: 1px solid #0f766e; }
+    .tag-list   { background: #eff6ff; color: #2563eb; border: 1px solid #2563eb; }
+    .tag-form   { background: #fff7ed; color: #d97706; border: 1px solid #d97706; }
+    .tag-detail { background: #f0fdf4; color: #059669; border: 1px solid #059669; }
+    .tag-verif  { background: #fef2f2; color: #dc2626; border: 1px solid #dc2626; }
+    footer { text-align: center; padding: 24px; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-badge">Maquettes Visuelles — Rapport de Stage</div>
+    <h1>Système de Gestion<br>des Ordres de Mission</h1>
+    <p>Prototype statique HTML/CSS pour les captures d'écran du rapport de stage.<br>Commune de Taza — Service des Ressources Humaines</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Stagiaire</span>
+        <span class="hero-meta-value">Youssef Laghli</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Établissement</span>
+        <span class="hero-meta-value">OFPPT — ISTA Taza</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Stack technique</span>
+        <span class="hero-meta-value">Laravel · React · MySQL</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Pages disponibles</span>
+        <span class="hero-meta-value">8 écrans complets</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pages-grid">
+    <div class="page-card">
+      <a href="pages/dashboard.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#f0fdfa,#ccfbf1)">📊</div>
+        <div class="card-info">
+          <h3>Tableau de bord</h3>
+          <p>KPI cards, actions rapides, missions récentes, top véhicules, top fonctionnaires</p>
+          <span class="card-tag tag-main">Dashboard principal</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/missions-list.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">📋</div>
+        <div class="card-info">
+          <h3>Liste des Missions</h3>
+          <p>Tableau complet, filtres, badges de statut, actions Voir / PDF / Annuler</p>
+          <span class="card-tag tag-list">Module missions</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/create-mission.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#fff7ed,#fed7aa)">✏️</div>
+        <div class="card-info">
+          <h3>Créer une Mission</h3>
+          <p>Formulaire 5 sections : fonctionnaire, destination, véhicule, conducteur, infos</p>
+          <span class="card-tag tag-form">Écran principal</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/mission-details.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">🗂️</div>
+        <div class="card-info">
+          <h3>Détail Mission</h3>
+          <p>Fiche complète, QR code, infos employé, véhicule, conducteur, bouton PDF</p>
+          <span class="card-tag tag-detail">Fiche détail</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/vehicles-list.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#fefce8,#fef08a)">🚗</div>
+        <div class="card-info">
+          <h3>Liste des Véhicules</h3>
+          <p>Tableau parc automobile, états, filtres, ajouter un véhicule</p>
+          <span class="card-tag tag-list">Module véhicules</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/employees-list.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#fdf4ff,#e9d5ff)">👤</div>
+        <div class="card-info">
+          <h3>Liste des Fonctionnaires</h3>
+          <p>Tableau personnel, badges chauffeur, filtres, ajouter un fonctionnaire</p>
+          <span class="card-tag tag-list">Module fonctionnaires</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/statistics.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#f0fdfa,#a7f3d0)">📈</div>
+        <div class="card-info">
+          <h3>Statistiques</h3>
+          <p>Graphiques, KPI par période, top véhicules, top fonctionnaires</p>
+          <span class="card-tag tag-main">Analytique</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="page-card">
+      <a href="pages/verification.html">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#fef2f2,#fecaca)">🔍</div>
+        <div class="card-info">
+          <h3>Vérification Publique</h3>
+          <p>3 états: mission valide, annulée, introuvable — format mobile sans sidebar</p>
+          <span class="card-tag tag-verif">Page publique</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    Maquettes visuelles — Système de Gestion des Ordres de Mission · Commune de Taza ·
+    Stack: Laravel + React + MySQL · OFPPT ISTA-Taza
+  </footer>
+</body>
+</html>

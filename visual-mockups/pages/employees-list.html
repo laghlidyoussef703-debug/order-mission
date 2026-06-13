@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonctionnaires — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">CT</div><div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div></div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item"><span class="nav-icon">≡</span> Missions</a>
+      <a href="create-mission.html" class="nav-item create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item active"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user"><div class="user-avatar">AD</div><div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb"><a href="dashboard.html">Accueil</a> / Fonctionnaires</div>
+        <div class="topbar-title">Fonctionnaires</div>
+      </div>
+      <div class="topbar-search">🔍 &nbsp;Rechercher un fonctionnaire...</div>
+      <div class="topbar-actions">
+        <div class="topbar-user">
+          <div class="topbar-user-info"><div class="topbar-user-name">Administrateur</div><div class="topbar-user-role">admin@commune-taza.ma</div></div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Fonctionnaires</h1>
+          <p>148 fonctionnaires enregistrés · 31 en mission ce mois</p>
+        </div>
+        <div class="page-header-right">
+          <button class="btn btn-primary">＋ Ajouter un fonctionnaire</button>
+          <button class="btn btn-secondary">📥 Exporter</button>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="filter-search">🔍 &nbsp;<input type="text" placeholder="Nom, CIN, PPR..." style="border:none;background:transparent;outline:none;font-family:inherit;font-size:13px;width:200px;"></div>
+        <select class="form-select" style="width:auto;"><option>Grade</option><option>Inspecteur Principal</option><option>Chef de Service</option><option>Technicien</option></select>
+        <select class="form-select" style="width:auto;"><option>Affectation</option><option>Service RH</option><option>Direction Générale</option><option>Service Financier</option></select>
+        <select class="form-select" style="width:auto;"><option>Fonction</option><option>Chauffeur</option><option>Responsable</option></select>
+        <button class="btn btn-ghost btn-sm filter-reset">✕ Réinitialiser</button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>N°</th><th>Nom et prénom</th><th>CIN</th><th>PPR</th><th>Grade</th>
+                <th>Affectation</th><th>Fonction</th><th>Missions / mois</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-mono">001</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;">AB</div><div><strong>Ahmed Benali</strong><br><span class="td-secondary">ahmed.benali@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">AB123456</td><td class="td-mono">789012</td>
+                <td>Inspecteur Principal</td><td>Service RH</td>
+                <td>Responsable RH</td><td style="font-weight:600;color:var(--primary)">9</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">002</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#2563eb;">FM</div><div><strong>Fatima El Mansouri</strong><br><span class="td-secondary">f.elmansouri@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">FM234567</td><td class="td-mono">891023</td>
+                <td>Chef de Service</td><td>Direction Générale</td>
+                <td>Chef de Service</td><td style="font-weight:600;color:var(--primary)">7</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">003</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#d97706;">MI</div><div><strong>Mohamed El Idrissi</strong><br><span class="td-secondary">m.elidrissi@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">MI345678</td><td class="td-mono">902134</td>
+                <td>Technicien Sup.</td><td>Service Technique</td>
+                <td>Technicien</td><td style="font-weight:600;color:var(--primary)">6</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">004</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#059669;">KA</div><div><strong>Khadija Amrani</strong><br><span class="td-secondary">k.amrani@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">KA456789</td><td class="td-mono">013245</td>
+                <td>Agent de bureau</td><td>Secrétariat</td>
+                <td>Secrétaire Dir.</td><td style="font-weight:600;color:var(--primary)">4</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">005</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#7c3aed;">OB</div><div><strong>Omar Bensalah</strong><br><span class="td-secondary">o.bensalah@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">OB567890</td><td class="td-mono">124356</td>
+                <td>Ingénieur Principal</td><td>Bureau d'Études</td>
+                <td>Ingénieur</td><td style="font-weight:600;color:var(--primary)">5</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">006</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#0891b2;">MA</div><div><strong>Moussa Alami</strong><br><span class="td-secondary">m.alami@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">MA678901</td><td class="td-mono">235467</td>
+                <td>Agent d'exécution</td><td>Service Logistique</td>
+                <td>Chauffeur <span class="badge badge-chauffeur" style="font-size:9px;padding:1px 6px;">Chauffeur</span></td><td style="color:var(--t2);">12 (conduct.)</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">007</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#0f766e;">YL</div><div><strong>Youssef Laghli</strong><br><span class="td-secondary">y.laghli@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">YL789012</td><td class="td-mono">346578</td>
+                <td>Technicien Inf.</td><td>Service Informatique</td>
+                <td>Informaticien</td><td style="font-weight:600;color:var(--primary)">3</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">008</td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div class="preview-avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0;background:#dc2626;">NB</div><div><strong>Nadia Benkirane</strong><br><span class="td-secondary">n.benkirane@commune-taza.ma</span></div></div></td>
+                <td class="td-mono">NB890123</td><td class="td-mono">457689</td>
+                <td>Cadre supérieur</td><td>Service Financier</td>
+                <td>Comptable</td><td style="font-weight:600;color:var(--primary)">2</td>
+                <td><div class="td-actions"><a class="action-link">Voir</a><a class="action-link">Modifier</a><a class="action-link danger">Suppr.</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span>Affichage de 1–8 sur 148 fonctionnaires</span>
+          <div class="page-btns">
+            <button class="page-btn">←</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">…</button>
+            <button class="page-btn">13</button>
+            <button class="page-btn">→</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

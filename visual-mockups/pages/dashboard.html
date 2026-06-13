@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — Système Ordres de Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">CT</div>
+      <div><span class="logo-name">Commune de Taza</span><span class="logo-sub">Service Ressources Humaines</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Navigation</span>
+      <a href="dashboard.html"      class="nav-item active"><span class="nav-icon">⊞</span> Tableau de bord</a>
+      <a href="missions-list.html"  class="nav-item"><span class="nav-icon">≡</span> Missions <span class="nav-badge">12</span></a>
+      <a href="create-mission.html" class="nav-item create-btn"><span class="nav-icon">＋</span> Créer une mission</a>
+      <a href="vehicles-list.html"  class="nav-item"><span class="nav-icon">◻</span> Véhicules</a>
+      <a href="employees-list.html" class="nav-item"><span class="nav-icon">♟</span> Fonctionnaires</a>
+      <a href="statistics.html"     class="nav-item"><span class="nav-icon">↗</span> Statistiques</a>
+      <a href="verification.html"   class="nav-item"><span class="nav-icon">✓</span> Vérification</a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Paramètres</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⏻</span> Déconnexion</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">AD</div>
+      <div><span class="user-name">Administrateur</span><span class="user-email">admin@commune-taza.ma</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb">Accueil</div>
+        <div class="topbar-title">Tableau de bord</div>
+      </div>
+      <div class="topbar-search">🔍 &nbsp;Rechercher...</div>
+      <div class="topbar-actions">
+        <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+        <div class="topbar-user">
+          <div class="topbar-user-info">
+            <div class="topbar-user-name">Administrateur</div>
+            <div class="topbar-user-role">admin@commune-taza.ma</div>
+          </div>
+          <div class="topbar-avatar">AD</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Tableau de bord</h1>
+          <p>Vue d'ensemble — Mai 2025</p>
+        </div>
+        <div class="page-header-right">
+          <select class="form-select" style="width:auto;padding:8px 12px;font-size:13px;">
+            <option>📅 Ce mois-ci</option>
+            <option>Cette année</option>
+            <option>Personnalisé</option>
+          </select>
+          <a href="create-mission.html" class="btn btn-primary">＋ Créer une mission</a>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--primary)"></div>
+          <div class="kpi-icon" style="background:var(--primary-lt);color:var(--primary)">📋</div>
+          <div class="kpi-label">Missions ce mois</div>
+          <div class="kpi-value">47</div>
+          <div class="kpi-trend up">↑ +12 vs mois dernier</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--info)"></div>
+          <div class="kpi-icon" style="background:var(--info-lt);color:var(--info)">📆</div>
+          <div class="kpi-label">Missions cette année</div>
+          <div class="kpi-value">312</div>
+          <div class="kpi-trend up">↑ +28% vs 2024</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--warning)"></div>
+          <div class="kpi-icon" style="background:var(--warning-lt);color:var(--warning)">🚗</div>
+          <div class="kpi-label">Véhicules utilisés</div>
+          <div class="kpi-value">18</div>
+          <div class="kpi-trend">sur 24 au total</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--success)"></div>
+          <div class="kpi-icon" style="background:var(--success-lt);color:var(--success)">👤</div>
+          <div class="kpi-label">Fonctionnaires en mission</div>
+          <div class="kpi-value">31</div>
+          <div class="kpi-trend">actifs ce mois</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-accent" style="background:var(--danger)"></div>
+          <div class="kpi-icon" style="background:var(--danger-lt);color:var(--danger)">✕</div>
+          <div class="kpi-label">Missions annulées</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-trend down">↓ -2 vs mois dernier</div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="mb-6">
+        <div class="section-label">Actions rapides</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="create-mission.html" class="btn btn-primary">＋ Créer une mission</a>
+          <a href="vehicles-list.html"  class="btn btn-secondary">🚗 Ajouter un véhicule</a>
+          <a href="employees-list.html" class="btn btn-secondary">👤 Ajouter un fonctionnaire</a>
+          <a href="statistics.html"     class="btn btn-teal-lt">📊 Voir les statistiques</a>
+        </div>
+      </div>
+
+      <!-- RECENT MISSIONS TABLE -->
+      <div class="card mb-6">
+        <div class="card-header">
+          <div>
+            <h3>Missions récentes</h3>
+            <p>Dernières missions créées</p>
+          </div>
+          <a href="missions-list.html" class="btn btn-secondary btn-sm">Voir toutes →</a>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Date</th>
+                <th>Nom et prénom</th>
+                <th>Destination</th>
+                <th>Matricule</th>
+                <th>Conduit par</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-mono">001</td>
+                <td>15/05/2025</td>
+                <td><strong>Ahmed Benali</strong><br><span class="td-secondary">Inspecteur Principal</span></td>
+                <td>Rabat</td>
+                <td class="td-mono">14523-A-01</td>
+                <td>Lui-même</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">002</td>
+                <td>15/05/2025</td>
+                <td><strong>Fatima El Mansouri</strong><br><span class="td-secondary">Chef de Service</span></td>
+                <td>Casablanca</td>
+                <td class="td-mono">78230-B-05</td>
+                <td>M. Alami (Ch.)</td>
+                <td><span class="badge badge-draft">Brouillon</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">003</td>
+                <td>14/05/2025</td>
+                <td><strong>Mohamed El Idrissi</strong><br><span class="td-secondary">Technicien Sup.</span></td>
+                <td>Fès</td>
+                <td class="td-mono">36210-C-12</td>
+                <td>Lui-même</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">004</td>
+                <td>14/05/2025</td>
+                <td><strong>Khadija Amrani</strong><br><span class="td-secondary">Secrétaire Dir.</span></td>
+                <td>Meknès</td>
+                <td class="td-mono">52100-D-08</td>
+                <td>M. Tazi (Ch.)</td>
+                <td><span class="badge badge-cancelled">Annulée</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a></div></td>
+              </tr>
+              <tr>
+                <td class="td-mono">005</td>
+                <td>13/05/2025</td>
+                <td><strong>Omar Bensalah</strong><br><span class="td-secondary">Ingénieur Principal</span></td>
+                <td>Oujda</td>
+                <td class="td-mono">14523-A-01</td>
+                <td>Lui-même</td>
+                <td><span class="badge badge-valid">Valide</span></td>
+                <td><div class="td-actions"><a class="action-link" href="mission-details.html">Voir</a><a class="action-link">PDF</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="grid-2">
+        <!-- TOP VEHICLES -->
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Top véhicules</h3><p>Missions ce mois-ci</p></div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <div><strong style="font-size:13px;">14523-A-01</strong> <span class="td-secondary">Renault Clio</span></div>
+                  <strong style="font-size:13px;color:var(--primary)">14 missions</strong>
+                </div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:90%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <div><strong style="font-size:13px;">78230-B-05</strong> <span class="td-secondary">Toyota Hilux</span></div>
+                  <strong style="font-size:13px;color:var(--primary)">11 missions</strong>
+                </div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:70%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <div><strong style="font-size:13px;">36210-C-12</strong> <span class="td-secondary">Peugeot 208</span></div>
+                  <strong style="font-size:13px;color:var(--primary)">8 missions</strong>
+                </div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:51%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <div><strong style="font-size:13px;">52100-D-08</strong> <span class="td-secondary">Dacia Logan</span></div>
+                  <strong style="font-size:13px;color:var(--primary)">5 missions</strong>
+                </div>
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:32%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP FONCTIONNAIRES -->
+        <div class="card">
+          <div class="card-header">
+            <div><h3>Top fonctionnaires</h3><p>Missions ce mois-ci</p></div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="preview-avatar" style="background:#0f766e;width:38px;height:38px;font-size:13px;flex-shrink:0;">AB</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Ahmed Benali</div><div class="td-secondary">Inspecteur Principal</div></div>
+                <strong style="color:var(--primary);font-size:13px;">9 missions</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="preview-avatar" style="background:#2563eb;width:38px;height:38px;font-size:13px;flex-shrink:0;">FM</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Fatima El Mansouri</div><div class="td-secondary">Chef de Service</div></div>
+                <strong style="color:var(--primary);font-size:13px;">7 missions</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="preview-avatar" style="background:#d97706;width:38px;height:38px;font-size:13px;flex-shrink:0;">MI</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Mohamed El Idrissi</div><div class="td-secondary">Technicien Supérieur</div></div>
+                <strong style="color:var(--primary);font-size:13px;">6 missions</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="preview-avatar" style="background:#059669;width:38px;height:38px;font-size:13px;flex-shrink:0;">KA</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Khadija Amrani</div><div class="td-secondary">Secrétaire de Direction</div></div>
+                <strong style="color:var(--primary);font-size:13px;">4 missions</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
